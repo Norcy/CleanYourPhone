@@ -1,4 +1,4 @@
-"""把已核实的优化结果排成适合微信转发的大字长图。"""
+"""把已核实的优化结果排成适合微信转发的方形海报。"""
 
 import os
 import re
@@ -55,55 +55,109 @@ def render(items, saved_mib, repo):
         amount = (
             f"{saved_mib / 1024:.1f} GiB" if saved_mib >= 1024 else f"{saved_mib} MiB"
         )
-        groups["手机系统"] = [f"清理缓存后，可用空间增加 {amount}"]
+        groups["手机系统"] = [f"清缓存后可用空间增加 {amount}"]
     for title, line in items:
         groups.setdefault(title, []).append(line)
     count = sum(map(len, groups.values()))
-    height = 430 + len(groups) * 163 + count * 83 + 510
-    page = Image.new("RGB", (1080, height), "#F0F5F4")
+    blue, ink, yellow = "#2849CC", "#122452", "#FFE073"
+    page = Image.new("RGB", (1800, 1800), blue)
     draw = ImageDraw.Draw(page)
     font = font_path()
-    ink, green, white = "#103C39", "#007763", "#FFFFFF"
 
-    def text(x, y, value, size, color=ink, bold=False):
+    def text(x, y, value, size, color=ink, bold=False, width=1650, anchor="lm"):
         face = ImageFont.truetype(font, size)
+        length = face.getlength(value)
+        if length > width:
+            face = ImageFont.truetype(font, int(size * width / length))
         draw.text(
-            (x, y), value, font=face, fill=color, anchor="lm", stroke_width=int(bold)
+            (x, y), value, font=face, fill=color, anchor=anchor, stroke_width=int(bold)
         )
 
-    draw.rectangle((0, 0, 1080, 393), fill=ink)
-    text(63, 77, "CleanYourPhone   /   安卓手机整理", 40, "#A7E7D7", True)
-    text(60, 200, "手机整理好啦", 96, white, True)
-    text(65, 319, f"这次完成了 {count} 项调整", 52, "#FFE29B", True)
-    draw.ellipse((808, 88, 998, 278), fill="#B8F2D6")
-    draw.line([(855, 181), (890, 218), (955, 147)], fill=ink, width=17, joint="curve")
+    text(83, 80, "CleanYourPhone   /   安卓手机整理报告", 43, "#DCE6FF", True)
+    text(73, 218, "手机优化好啦！", 144, "white", True)
+    text(83, 355, f"这次完成 {count} 项调整", 65, yellow, True)
+    if saved_mib:
+        text(715, 355, f"可用空间增加 {amount}", 51, "white", True, 625)
 
-    y = 430
-    for title, lines in groups.items():
-        bottom = y + 135 + 83 * len(lines)
-        draw.rounded_rectangle((40, y, 1040, bottom), radius=32, fill=white)
-        text(87, y + 67, title, 53, green, True)
-        text(871, y + 67, f"{len(lines)} 项", 38, green)
-        for i, line in enumerate(lines):
-            mid = y + 160 + i * 83
-            draw.ellipse((91, mid - 8, 107, mid + 8), fill="#20A588")
-            text(137, mid, line, 44)
-        y = bottom + 28
+    # 手机插画单独旋转，避免标题和二维码一起被重采样。
+    phone = Image.new("RGBA", (320, 390))
+    pen = ImageDraw.Draw(phone)
+    pen.rounded_rectangle((40, 20, 280, 370), 54, ink)
+    pen.rounded_rectangle((40, 10, 280, 352), 54, "white", ink, 9)
+    pen.rounded_rectangle((58, 29, 262, 333), 41, yellow)
+    pen.rounded_rectangle((124, 39, 196, 54), 8, ink)
+    for x in (119, 201):
+        pen.ellipse((x - 10, 137, x + 10, 177), ink)
+        pen.ellipse((x - 26, 188, x + 6, 205), "#FF9174")
+    pen.arc((127, 163, 193, 225), 8, 172, ink, 9)
+    pen.rounded_rectangle((114, 310, 206, 317), 4, ink)
+    phone = phone.rotate(-12, Image.Resampling.BICUBIC, expand=True)
+    page.paste(phone, (1320, -12), phone)
+    for x, y, r in [(1330, 125, 53), (1711, 315, 36), (1290, 215, 23)]:
+        d = r // 4
+        draw.polygon(
+            [
+                (x, y - r),
+                (x + d, y - d),
+                (x + r, y),
+                (x + d, y + d),
+                (x, y + r),
+                (x - d, y + d),
+                (x - r, y),
+                (x - d, y - d),
+            ],
+            yellow,
+        )
 
-    draw.rounded_rectangle((40, y, 1040, y + 456), radius=32, fill=ink)
-    text(86, y + 93, "也想帮家人整理手机？", 48, white, True)
-    text(86, y + 190, "长按识别右侧二维码", 44, "#FFE29B", True)
-    text(86, y + 262, "查看开源项目和用法", 42, white)
-    text(86, y + 365, "CleanYourPhone", 45, "#A7E7D7", True)
+    # 每组预留两行给标题和留白。长组先放进较短的一列，同一应用不拆开。
+    columns = [[] for _ in range(1 if len(groups) < 3 else 2)]
+    weights = [0] * len(columns)
+    for title, lines in sorted(groups.items(), key=lambda pair: -len(pair[1])):
+        index = weights.index(min(weights))
+        columns[index].append((title, lines))
+        weights[index] += len(lines) + 2
+
+    width = 828 if len(columns) == 2 else 1680
+    step = min(115, 1050 // max(weights))
+    for col, entries in enumerate(columns):
+        x = 60 + 852 * col
+        y = 430
+        for i, (title, lines) in enumerate(entries):
+            height = (len(lines) + 2) * 1050 // weights[col] - 22
+            draw.rounded_rectangle((x, y, x + width, y + height), 36, "#FFFFFF")
+            if len(groups) == 1 and count <= 3:
+                draw.ellipse((784, 518, 1016, 750), "#93E7CB")
+                draw.line([(836, 632), (882, 678), (964, 590)], ink, 22, joint="curve")
+                text(900, 870, title, 85, blue, True, anchor="mm")
+                for row, line in enumerate(lines):
+                    text(900, 1040 + row * 135, line, 97, width=1540, anchor="mm")
+                continue
+            mid = y + (height - len(lines) * step) // 2
+            accent = ("#FFE073", "#93E7CB", "#FFBDAA")[(i + col) % 3]
+            draw.rounded_rectangle((x + 35, mid - 26, x + 49, mid + 26), 7, accent)
+            text(x + 70, mid, title, min(step + 5, 76), blue, True)
+            text(x + width - 120, mid, f"{len(lines)} 项", 37, blue)
+            for line in lines:
+                mid += step
+                draw.line(
+                    [(x + 38, mid), (x + 47, mid + 10), (x + 65, mid - 11)],
+                    "#008168",
+                    6,
+                )
+                text(x + 85, mid, line, min(int(step * 0.79), 70), width=width - 110)
+            y += height + 22
+
+    text(78, 1560, "也帮爸妈整理一下手机吧", 75, "white", True)
+    text(82, 1690, "长按识别二维码，查看开源项目和用法", 51, yellow, True)
     # 保留二维码四周的空白区，整倍数放大，避免聊天软件缩图后边缘模糊。
     qr = qrcode.QRCode(
         box_size=1, border=4, error_correction=qrcode.constants.ERROR_CORRECT_M
     )
     qr.add_data(repo)
     code = qr.make_image().convert("RGB")
-    side = 400 // code.width * code.width
+    side = 284 // code.width * code.width
     page.paste(
         code.resize((side, side), Image.Resampling.NEAREST),
-        (813 - side // 2, y + 228 - side // 2),
+        (1588 - side // 2, 1620 - side // 2),
     )
     return page
