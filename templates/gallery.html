@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>选择分享海报 · CleanYourPhone</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 1700px;
+      padding: 4vw 3vw;
+      background: #eff3ee;
+      color: #154535;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    h1 {
+      font-size: clamp(24px, 3vw, 38px);
+      margin: 10px 0;
+    }
+    p {
+      line-height: 1.7;
+      margin: 0 0 28px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    section {
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0;
+    }
+    img {
+      display: block;
+      width: 100%;
+      cursor: zoom-in;
+    }
+    main:has(.open) {
+      display: block;
+      margin: auto;
+      max-width: 1080px;
+    }
+    main:has(.open) section:not(.open) {
+      display: none;
+    }
+    .open img {
+      cursor: zoom-out;
+    }
+    a[download] {
+      text-align: center;
+      border-radius: 30px;
+      margin-top: auto;
+      background: #154535;
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      font-weight: 600;
+    }
+    a[download]:hover {
+      background: #007763;
+    }
+    @media (max-width: 1100px) {
+      main {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 650px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <strong>CleanYourPhone</strong>
+  <h1>选一张送给家人</h1>
+  <p>
+    点图放大，再点返回。请核对应用名称和整理成果。保存后由你决定是否转发，图片不会自动发送。
+  </p>
+  <main><!-- 海报 --></main>
+  <script>
+    for (const card of document.querySelectorAll("section")) {
+      const image = card.querySelector("img");
+      card.querySelector("a").href = image.src;
+      image.onclick = () => {
+        card.classList.toggle("open");
+        card.scrollIntoView();
+      };
+    }
+  </script>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="poster.css" />
+  <title>CleanYourPhone</title>
+  <svg width="0" height="0" style="position: absolute">
+    <symbol id="icon0" viewBox="0 0 28 28">
+      <path
+        d="M9 5a8 8 0 0 1 11 8l2 5h-5M4 4l20 20M6 10l-1 6-2 4h11m-5 3q3 5 6 0"
+      />
+    </symbol>
+    <symbol id="icon1" viewBox="0 0 28 28">
+      <rect x="3" y="5" width="22" height="18" rx="4" />
+      <path d="M4 10h20m-12 4 5 5m0-5-5 5" />
+    </symbol>
+    <symbol id="icon2" viewBox="0 0 28 28">
+      <path
+        d="M10 17V6a2 2 0 0 1 4 0v8c13 -3 10 8 7 11H11L5 18q-1 -5 5 -1M6 5l-2 -1m13 0 2 -2"
+      />
+    </symbol>
+    <symbol id="icon3" viewBox="0 0 28 28">
+      <rect x="7" y="2" width="14" height="24" rx="3" />
+      <path d="M12 22h4m-6-9 3 3 5-6" />
+    </symbol>
+    <symbol id="icon4" viewBox="0 0 28 28">
+      <path d="M14 2 4 6v8q1 7 10 12 9-5 10-12V6ZM9 13l4 4 6-7" />
+    </symbol>
+    <symbol id="icon5" viewBox="0 0 28 28">
+      <path d="M14 24C-10 10 9-1 14 9 20-1 38 10 14 24Z" />
+    </symbol>
+  </svg>
+  <article>
+    <header>
+      <img class="art" alt="" />
+      <div class="logo">CleanYourPhone</div>
+      <h1><span id="recipient"></span><span>手机优化好啦！</span></h1>
+      <p>
+        以前你总说手机不好用，直到这次，我认真用了用你的手机，<br />才发现有那么多关不掉的广告、看不懂的弹窗、莫名其妙的通知，<br />还有稍不留神就会点错的按钮。
+      </p>
+    </header>
+    <div class="stats"></div>
+    <main></main>
+    <blockquote>
+      小时候，你不厌其烦地教我认识这个世界。<br />现在，换我帮你把这个世界变简单一点。
+    </blockquote>
+    <footer>
+      <h3>科技一直在向前走，别忘了牵着爸妈的手。</h3>
+      <p>长按识别二维码，也帮爸妈整理一下手机吧。</p>
+      <div><em>免费开源</em> · AI 智能辅助 · 无需 Root</div>
+      <img id="qr" alt="CleanYourPhone 开源项目二维码" />
+    </footer>
+  </article>
+  <template id="card"
+    ><section>
+      <h2>
+        <i
+          ><svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <use /></svg></i
+        ><b></b><span></span>
+      </h2>
+      <ul></ul></section
+  ></template>
+  <template id="stat"
+    ><div><label></label><strong></strong></div
+  ></template>
+  <script>
+    async function fill({ stats, groups, recipient, qr, font }) {
+      if (font) {
+        const face = await new FontFace("Custom", font).load();
+        document.fonts.add(face);
+        document.body.style.fontFamily = "Custom, sans-serif";
+      }
+      if (recipient) {
+        document.querySelector("#recipient").textContent = recipient + "，";
+      }
+      document.querySelector("#qr").src = qr;
+      for (const [label, value, unit] of stats) {
+        const box = document.querySelector("#stat").content.cloneNode(true);
+        box.querySelector("label").textContent = label;
+        const number = box.querySelector("strong");
+        number.textContent = value;
+        const suffix = document.createElement("small");
+        suffix.textContent = unit;
+        number.append(suffix);
+        document.querySelector(".stats").append(box);
+      }
+      for (const [index, { title, lines, icon }] of groups.entries()) {
+        const card = document.querySelector("#card").content.cloneNode(true);
+        card.querySelector("use").setAttribute("href", "#icon" + icon);
+        card.querySelector("b").textContent = String(index + 1).padStart(
+          2,
+          "0",
+        );
+        card.querySelector("span").textContent = title;
+        for (const line of lines) {
+          const item = document.createElement("li");
+          item.textContent = line;
+          card.querySelector("ul").append(item);
+        }
+        document.querySelector("main").append(card);
+      }
+      await document.querySelector("#qr").decode();
+    }
+    async function applyStyle(id) {
+      document.querySelector("article").className = id;
+      const art = document.querySelector(".art");
+      art.src = id + ".svg";
+      await art.decode();
+      await document.fonts.ready;
+    }
+  </script>
+</html>

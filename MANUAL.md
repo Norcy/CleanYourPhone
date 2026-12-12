@@ -61,13 +61,14 @@ python3 cleanyourphone.py -t 7 cache
 
 ## 完工海报
 
-跟随 [PROMPT.md](PROMPT.md) 完成优化后，助手会在复查后生成一张可转发的 PNG。单独体检不会出图。海报汇总实际成果，调整数只统计确认改变的项目。可用 `--checked` 另列实测过的体检指标和确认保留的设置，代号见 [poster.py](poster.py) 的 `CHECKS`。只核对未调整时不出图。相同代号只计一次。不会自动发送。
+跟随 [PROMPT.md](PROMPT.md) 完成优化并复查后，`finish` 把同一份结果填入四款固定 HTML 模板，在本机用 Chromium 排版并导出 PNG。插画和文案随项目提供，无需调用 AI 绘图服务。调整数只统计确认改变的项目。可用 `--checked` 另列实测过的体检指标和确认保留的设置，代号见 [poster.py](poster.py) 的 `CHECKS`。只核对未调整时不出图。相同代号只计一次。不会自动发送。
 
-首次生成前，在项目虚拟环境里安装绘图依赖。需要本机有简体中文字体，也可用环境变量 `CYP_FONT` 指定中文字体文件。
+首次生成前，在项目虚拟环境里安装海报依赖和无头浏览器。需要本机有简体中文字体，也可用环境变量 `CYP_FONT` 指定中文字体文件。
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-poster.txt
+.venv/bin/python -m playwright install chromium --only-shell
 .venv/bin/python cleanyourphone.py finish -h
 ```
 
@@ -77,7 +78,9 @@ python3 -m venv .venv
 .venv/bin/python cleanyourphone.py finish --verified mobile-ads mobile-popup taobao-shot --saved-mib 512
 ```
 
-`finish` 只排版你提供的已核实项目，不连接设备，也不自行证明改动。应用内代号见 [poster.py](poster.py)，系统通知代号见 scan。没回收空间就省略 `--saved-mib`，只有缓存变化就省略 `--verified`。图片保存在已被 Git 忽略的 `local/` 中。图片会列出涉及的应用名称，转发前请先核对。
+`finish` 只排版你提供的已核实项目，不连接设备，也不自行证明改动。应用内代号见 [poster.py](poster.py)，系统通知代号见 scan。没回收空间就省略 `--saved-mib`，只有缓存变化就省略 `--verified`。
+
+打开命令输出的 `index.html`，点击图片可放大，选一款点「保存这张海报」。也可以直接告诉助手选 A、B、C 或 D。四张原图和选择页在同一个 `local/CleanYourPhone-…/` 目录中，已被 Git 忽略。转发前请核对应用名称和成果。
 
 海报二维码默认指向 [CleanYourPhone 项目主页](https://github.com/Norcy/CleanYourPhone)。维护分支项目时，可用 `--repo` 指定自己的公开 GitHub 仓库主页。二维码在本地生成，不添加设备信息、跟踪参数或短链接。
 

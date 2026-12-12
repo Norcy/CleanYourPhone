@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" fill="none" aria-hidden="true">
+<g transform="translate(125 24) rotate(9 95 109)">
+<rect x="0" y="0" width="191" height="224" fill="#a44230" stroke="#fdf4e3" stroke-width="13" stroke-dasharray="6 7"/>
+<path d="M15 15H176V207H15Z" fill="#f6e5c2"/>
+<circle cx="95" cy="92" r="58" fill="#e69258"/>
+<path d="M20 112Q66 61 127 118L171 86V183H20Z" fill="#87967c"/>
+<path d="M20 147L113 103L171 140V183H20Z" fill="#284d46"/>
+<path d="M42 135L138 43L109 138L87 116L70 129L76 100Z" fill="#fff8e6"/>
+<path d="M75 101L136 45L87 116" fill="#cfb78e"/>
+<path d="M24 195h144" stroke="#b85035" stroke-width="5"/>
+</g>
+<g stroke="#253f3e" stroke-width="3" opacity=".77">
+<circle cx="106" cy="186" r="81"/>
+<circle cx="106" cy="186" r="72"/>
+<path d="M162 157c61 -37 99 39 178 0"/>
+<path d="M162 172c61 -37 99 39 178 0"/>
+<path d="M162 187c61 -37 99 39 178 0"/>
+<path d="M162 202c61 -37 99 39 178 0"/>
+<path d="M45 189H167M49 216H162"/>
+</g>
+<path d="M0 6 C-30 -31 -66 15 0 55 C66 15 30 -31 0 6" transform="translate(106 142) scale(0.68)" fill="#ab4937"/>
+<text x="106" y="209" fill="#28433a" font-family="Georgia" text-anchor="middle" font-size="18" letter-spacing="2">HOME</text>
+</svg>

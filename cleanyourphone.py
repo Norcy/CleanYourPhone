@@ -7,8 +7,6 @@ import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
-from datetime import datetime
-from pathlib import Path
 from shlex import quote
 
 import poster
@@ -236,25 +234,18 @@ def report(model, info, storage, channels, installed):
 def finish(args, parser):
     if not 0 <= args.saved_mib <= 99_999_999 or not (args.verified or args.saved_mib):
         parser.error("请只填写复查确认的改动或实测增加的可用空间。")
-    if not all(importlib.util.find_spec(name) for name in ("PIL", "qrcode")):
-        parser.error(
-            "生成海报需要先运行 python3 -m pip install -r requirements-poster.txt"
-        )
+    if not all(importlib.util.find_spec(name) for name in ("playwright", "qrcode")):
+        parser.error("缺少海报依赖，请按 MANUAL.md 的「完工海报」安装依赖和 Chromium。")
     items = []
     for key in dict.fromkeys(args.verified):
         if key in CHANNELS:
             title, name = CHANNELS[key][1].split(" · ")
-            items.append((title, f"关闭{name}通知"))
+            items.append(("关闭多余通知", name, title))
         else:
             items.append(poster.CHANGES[key])
     checked = [poster.CHECKS[key] for key in dict.fromkeys(args.checked)]
-    image = poster.render(items, args.saved_mib, args.repo, args.recipient, checked)
-    folder = Path("local")
-    folder.mkdir(exist_ok=True)
-    path = folder / f"CleanYourPhone-{datetime.now():%Y%m%d-%H%M%S-%f}.png"
-    with path.open("xb") as file:
-        image.save(file, "PNG")
-    print(f"海报已生成，未发送：{path}")
+    path = poster.render(items, args.saved_mib, args.repo, args.recipient, checked)
+    print(f"打开选择页查看四款海报，选择一张保存。未发送。\n{path.resolve()}")
 
 
 def main():
