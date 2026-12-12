@@ -125,7 +125,9 @@ def render(items, saved_mib, repo, recipient=""):
 
     draw.rectangle((0, 1490, 1800, 1800), fill=ink)
     text(78, 1585, "也想帮家人整理手机？", 75, "#FFFCF3", True)
-    text(82, 1708, "长按识别二维码，查看开源项目和用法", 50, mint)
+    draw.rounded_rectangle((82, 1657, 352, 1751), 47, "#FFE2A5")
+    text(217, 1704, "免费开源", 52, ink, True, anchor="mm")
+    text(393, 1704, "长按识别二维码，查看使用方法", 50, mint)
 
     # 保留二维码四周的空白区，整倍数放大，避免聊天软件缩图后边缘模糊。
     qr = qrcode.QRCode(
