@@ -1,16 +1,24 @@
 # 手动操作指南
 
+## 用电脑助手连接手机
+
+[下载项目](https://github.com/Norcy/CleanYourPhone/archive/refs/heads/main.zip)并解压，选择包含 `PROMPT.md` 的文件夹。只授权这个目录。
+
+- **WorkBuddy**　新建任务，将这个文件夹设为工作目录，使用支持本地终端的任务。
+- **豆包工作**　在电脑端新建工作任务，运行环境选「本地电脑」，添加这个文件夹作为项目。
+- **Codex / Claude Code**　在本机打开这个目录。
+
+发送 [README 中的提示词](README.md#开始整理)。手机要连到执行任务的电脑上。若助手无法运行本地命令，可按下文自行操作，或直接看[应用设置清单](GUIDE.md)。
+
 ## 先试试看
 
-[下载源码](https://github.com/Norcy/CleanYourPhone/archive/refs/heads/main.zip)，解压后进入项目目录，用 Python 3.10 或更新版本运行。基础体检仅使用标准库。
+进入解压后的项目目录，用 Python 3.10 或更新版本运行。基础体检仅使用标准库。
 
 ```sh
 python3 cleanyourphone.py demo
 ```
 
-演示使用虚构数据，离线可用。想让 Codex 等编程助手带着做，打开这个目录，发送下面这句话即可。
-
-> 请阅读并执行 PROMPT.md。先只读体检，告诉我哪里值得改。保留照片、视频、聊天记录、下载和草稿。
+演示使用虚构数据，离线可用。Windows 上如果使用 Python 启动器，将本指南里的 `python3` 换成 `py -3`，将 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。
 
 ## 自己操作
 
