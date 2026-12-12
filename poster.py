@@ -25,6 +25,30 @@ CHANGES = {
 }
 
 
+# 核对过的状态单列，不把保留的设置和只读体检算成优化。
+CHECKS = {
+    "storage": ("手机体检", "剩余存储空间"),
+    "memory": ("手机体检", "当前可用内存"),
+    "battery": ("手机体检", "电池温度"),
+    "thermal": ("手机体检", "系统温控等级"),
+    "timeout": ("手机体检", "自动熄屏时间"),
+    "wechat-call": ("保留重要提醒", "微信语音和视频来电"),
+    "wechat-message": ("保留重要提醒", "微信新消息提醒"),
+    "mobile-bill": ("保留重要提醒", "中国移动话费提醒"),
+    "douyin-message": ("保留重要提醒", "抖音私信提醒"),
+    "bili-follow": ("保留重要提醒", "哔哩哔哩关注更新"),
+    "taobao-delivery": ("保留购物消息", "淘宝物流提醒"),
+    "taobao-service": ("保留购物消息", "淘宝客服消息"),
+    "taobao-refund": ("保留购物消息", "淘宝退款提醒"),
+    "douyin-order": ("保留购物消息", "抖音订单通知"),
+    "shop-delivery": ("保留购物消息", "小米商城发货通知"),
+    "wechat-save": ("保留使用习惯", "微信拍摄自动保存"),
+    "wechat-download": ("保留使用习惯", "微信跨设备下载"),
+    "iqiyi-follow": ("保留使用习惯", "爱奇艺极速版追剧提醒"),
+    "animation": ("保留使用习惯", "原有系统动画"),
+}
+
+
 def font_path():
     custom = os.getenv("CYP_FONT")
     if custom:
@@ -44,7 +68,7 @@ def font_path():
     raise SystemExit("请用环境变量 CYP_FONT 指定支持简体中文的字体文件。")
 
 
-def render(items, saved_mib, repo, recipient=""):
+def render(items, saved_mib, repo, recipient="", checked=()):
     if not re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_-]+", repo):
         raise SystemExit("请提供公开的 GitHub 仓库主页地址，不带参数或凭据。")
     import qrcode
@@ -59,6 +83,8 @@ def render(items, saved_mib, repo, recipient=""):
     for title, line in items:
         groups.setdefault(title, []).append(line)
     count = sum(map(len, groups.values()))
+    for title, line in checked:
+        groups.setdefault(title, []).append(line)
     green, ink, mint = "#007763", "#103C39", "#B9EBD8"
     page = Image.new("RGB", (1800, 1800), "#EDF4F0")
     draw = ImageDraw.Draw(page)
@@ -78,24 +104,32 @@ def render(items, saved_mib, repo, recipient=""):
     heading = f"{recipient}，手机优化好啦！" if recipient else "手机优化好啦！"
     text(73, 204, heading, 143, "#FFFCF3", True, 1340)
     summary = f"完成 {count} 项调整"
+    if checked:
+        summary += f"   ·   核对 {len(checked)} 项"
     if saved_mib:
         summary += f"    ·    可用空间增加 {amount}"
-    text(83, 329, summary, 56, "#FFE2A5", True)
+    text(83, 329, summary, 56, "#FFE2A5", True, 1360)
     draw.ellipse((1460, 76, 1708, 324), fill=mint)
     draw.line([(1520, 200), (1565, 245), (1651, 157)], ink, 21, joint="curve")
 
     # 每组预留两行给标题和留白。长组先放进较短的一列，同一应用不拆开。
-    columns = [[] for _ in range(1 if len(groups) < 3 else 2)]
+    column_count = 1
+    if len(groups) >= 3:
+        column_count = 2
+    if len(groups) >= 6 and count + len(checked) > 25:
+        column_count = 3
+    columns = [[] for _ in range(column_count)]
     weights = [0] * len(columns)
     for title, lines in sorted(groups.items(), key=lambda pair: -len(pair[1])):
         index = weights.index(min(weights))
         columns[index].append((title, lines))
         weights[index] += len(lines) + 2
 
-    width = 828 if len(columns) == 2 else 1680
+    width = 1704 // column_count - 24
     step = min(115, 1050 // max(weights))
+    badge = min(29, step // 2)
     for col, entries in enumerate(columns):
-        x = 60 + 852 * col
+        x = 60 + (width + 24) * col
         y = 430
         for title, lines in entries:
             height = (len(lines) + 2) * 1050 // weights[col] - 22
@@ -108,11 +142,20 @@ def render(items, saved_mib, repo, recipient=""):
                     text(900, 1040 + row * 135, line, 97, width=1540, anchor="mm")
                 continue
             mid = y + (height - len(lines) * step) // 2
-            text(x + 36, mid, title, min(step, 70), green, True)
+            text(x + 36, mid, title, min(step, 70), green, True, width - 205)
             draw.rounded_rectangle(
-                (x + width - 149, mid - 29, x + width - 32, mid + 29), 29, "#E5F5EE"
+                (x + width - 149, mid - badge, x + width - 32, mid + badge),
+                badge,
+                "#E5F5EE",
             )
-            text(x + width - 90, mid, f"{len(lines)} 项", 34, green, anchor="mm")
+            text(
+                x + width - 90,
+                mid,
+                f"{len(lines)} 项",
+                min(34, step - 5),
+                green,
+                anchor="mm",
+            )
             for line in lines:
                 mid += step
                 draw.line(

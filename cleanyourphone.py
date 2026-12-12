@@ -247,7 +247,8 @@ def finish(args, parser):
             items.append((title, f"关闭{name}通知"))
         else:
             items.append(poster.CHANGES[key])
-    image = poster.render(items, args.saved_mib, args.repo, args.recipient)
+    checked = [poster.CHECKS[key] for key in dict.fromkeys(args.checked)]
+    image = poster.render(items, args.saved_mib, args.repo, args.recipient, checked)
     folder = Path("local")
     folder.mkdir(exist_ok=True)
     path = folder / f"CleanYourPhone-{datetime.now():%Y%m%d-%H%M%S-%f}.png"
@@ -270,6 +271,13 @@ def main():
     end = commands.add_parser("finish", help="用复查确认的改动生成分享海报")
     end.add_argument(
         "--verified", nargs="+", choices=[*CHANNELS, *poster.CHANGES], default=[]
+    )
+    end.add_argument(
+        "--checked",
+        nargs="+",
+        choices=list(poster.CHECKS),
+        default=[],
+        help="已核对的体检指标和保留项，不计入调整",
     )
     end.add_argument(
         "--saved-mib", type=int, default=0, help="回收后实测增加的 MiB，取整数"

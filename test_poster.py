@@ -10,12 +10,14 @@ import poster
 
 class FinishTest(unittest.TestCase):
     def test_unverified(self):
-        with (
-            patch.object(sys, "argv", ["tool", "finish"]),
-            redirect_stderr(io.StringIO()),
-            self.assertRaises(SystemExit),
-        ):
-            app.main()
+        for extra in ([], ["--checked", "storage"]):
+            with (
+                self.subTest(extra=extra),
+                patch.object(sys, "argv", ["tool", "finish", *extra]),
+                redirect_stderr(io.StringIO()),
+                self.assertRaises(SystemExit),
+            ):
+                app.main()
 
     def test_summary(self):
         with (
@@ -31,6 +33,10 @@ class FinishTest(unittest.TestCase):
                     "taobao-shot",
                     "--saved-mib",
                     "320",
+                    "--checked",
+                    "memory",
+                    "memory",
+                    "wechat-call",
                     "--recipient",
                     "妈妈",
                 ],
@@ -46,6 +52,7 @@ class FinishTest(unittest.TestCase):
             320,
             "https://github.com/Norcy/CleanYourPhone",
             "妈妈",
+            [poster.CHECKS["memory"], poster.CHECKS["wechat-call"]],
         )
         adb.assert_not_called()
 
