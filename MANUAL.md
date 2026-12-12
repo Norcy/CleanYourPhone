@@ -2,13 +2,13 @@
 
 ## 用电脑助手连接手机
 
-[下载项目](https://github.com/Norcy/CleanYourPhone/archive/refs/heads/main.zip)并解压，选择包含 `PROMPT.md` 的文件夹。只授权这个目录。
+如果助手无法自动下载，先[下载项目](https://github.com/Norcy/CleanYourPhone/archive/refs/heads/main.zip)并解压。选择包含 `PROMPT.md` 的文件夹。只授权这个目录。
 
 - **WorkBuddy**　新建任务，将这个文件夹设为工作目录，使用支持本地终端的任务。
 - **豆包工作**　在电脑端新建工作任务，运行环境选「本地电脑」，添加这个文件夹作为项目。
 - **Codex / Claude Code**　在本机打开这个目录。
 
-发送 [README 中的提示词](README.md#开始整理)。手机要连到执行任务的电脑上。若助手无法运行本地命令，可按下文自行操作，或直接看[应用设置清单](GUIDE.md)。
+发送 [README 中的提示词](README.md#立即开始)。手机要连到执行任务的电脑上。若助手无法运行本地命令，可按下文自行操作，或直接看[应用设置清单](GUIDE.md)。
 
 ## 先试试看
 
