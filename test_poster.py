@@ -31,6 +31,8 @@ class FinishTest(unittest.TestCase):
                     "taobao-shot",
                     "--saved-mib",
                     "320",
+                    "--recipient",
+                    "妈妈",
                 ],
             ),
             patch.object(app, "adb") as adb,
@@ -43,6 +45,7 @@ class FinishTest(unittest.TestCase):
             [("中国移动", "关闭营销推广通知"), poster.CHANGES["taobao-shot"]],
             320,
             "https://github.com/Norcy/CleanYourPhone",
+            "妈妈",
         )
         adb.assert_not_called()
 

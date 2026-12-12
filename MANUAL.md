@@ -71,7 +71,7 @@ python3 -m venv .venv
 .venv/bin/python cleanyourphone.py finish -h
 ```
 
-手动使用时，按本次实际成果填写。下面的命令仅适用于确认关闭了中国移动营销通知、首页弹窗和淘宝截图弹窗，且回收后可用空间实测增加 512 MiB 的情况。
+手动使用时，按本次实际成果填写。加上 `--recipient 妈妈` 或 `--recipient 爸爸` 可在标题里写上称呼，省略时使用「手机优化好啦！」。下面的命令仅适用于确认关闭了中国移动营销通知、首页弹窗和淘宝截图弹窗，且回收后可用空间实测增加 512 MiB 的情况。
 
 ```sh
 .venv/bin/python cleanyourphone.py finish --verified mobile-ads mobile-popup taobao-shot --saved-mib 512

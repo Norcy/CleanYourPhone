@@ -44,7 +44,7 @@ def font_path():
     raise SystemExit("请用环境变量 CYP_FONT 指定支持简体中文的字体文件。")
 
 
-def render(items, saved_mib, repo):
+def render(items, saved_mib, repo, recipient=""):
     if not re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_-]+", repo):
         raise SystemExit("请提供公开的 GitHub 仓库主页地址，不带参数或凭据。")
     import qrcode
@@ -74,7 +74,8 @@ def render(items, saved_mib, repo):
         )
 
     text(83, 80, "CleanYourPhone   /   安卓手机整理报告", 43, "#DCE6FF", True)
-    text(73, 218, "手机优化好啦！", 144, "white", True)
+    heading = f"{recipient}，手机优化好啦！" if recipient else "手机优化好啦！"
+    text(73, 218, heading, 144, "white", True, 1180)
     text(83, 355, f"这次完成 {count} 项调整", 65, yellow, True)
     if saved_mib:
         text(715, 355, f"可用空间增加 {amount}", 51, "white", True, 625)

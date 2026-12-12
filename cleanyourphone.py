@@ -247,7 +247,7 @@ def finish(args, parser):
             items.append((title, f"关闭{name}通知"))
         else:
             items.append(poster.CHANGES[key])
-    image = poster.render(items, args.saved_mib, args.repo)
+    image = poster.render(items, args.saved_mib, args.repo, args.recipient)
     folder = Path("local")
     folder.mkdir(exist_ok=True)
     path = folder / f"CleanYourPhone-{datetime.now():%Y%m%d-%H%M%S-%f}.png"
@@ -273,6 +273,12 @@ def main():
     )
     end.add_argument(
         "--saved-mib", type=int, default=0, help="回收后实测增加的 MiB，取整数"
+    )
+    end.add_argument(
+        "--recipient",
+        choices=["妈妈", "爸爸"],
+        default="",
+        help="海报抬头，未指定时使用通用标题",
     )
     end.add_argument(
         "--repo",
