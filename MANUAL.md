@@ -2,7 +2,7 @@
 
 ## 用电脑助手连接手机
 
-如果助手无法自动下载，先[下载项目](https://github.com/Norcy/CleanYourPhone/archive/refs/heads/main.zip)并解压。选择包含 `PROMPT.md` 的文件夹。只授权这个目录。
+如果助手无法自动下载，先[下载项目](https://github.com/Norcy/CleanYourPhone/archive/refs/heads/main.zip)并解压。选择包含 `AGENTS.md` 的文件夹。只授权这个目录。
 
 - **WorkBuddy**　新建任务，将这个文件夹设为工作目录，使用支持本地终端的任务。
 - **豆包工作**　在电脑端新建工作任务，运行环境选「本地电脑」，添加这个文件夹作为项目。
@@ -61,7 +61,7 @@ python3 cleanyourphone.py -t 7 cache
 
 ## 完工海报
 
-跟随 [PROMPT.md](PROMPT.md) 完成优化并复查后，`finish` 把同一份结果填入四款固定 HTML 模板，在本机用 Chromium 排版并导出 PNG。插画和文案随项目提供，无需调用 AI 绘图服务。调整数只统计确认改变的项目。可用 `--checked` 另列实测过的体检指标和确认保留的设置，代号见 [poster.py](poster.py) 的 `CHECKS`。只核对未调整时不出图。相同代号只计一次。不会自动发送。
+跟随 [AGENTS.md](AGENTS.md) 完成优化并复查后，`finish` 把同一份结果填入四款固定 HTML 模板，在本机用 Chromium 排版并导出 PNG。插画和文案随项目提供，无需调用 AI 绘图服务。调整数只统计确认改变的项目。可用 `--checked` 另列实测过的体检指标和确认保留的设置，代号见 [poster.py](poster.py) 的 `CHECKS`。只核对未调整时不出图。相同代号只计一次。不会自动发送。
 
 首次生成前，在项目虚拟环境里安装海报依赖和无头浏览器。需要本机有简体中文字体，也可用环境变量 `CYP_FONT` 指定中文字体文件。
 

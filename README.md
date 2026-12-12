@@ -33,8 +33,5 @@ AI 负责体检、筛选和复查。需要手动切换的开关，AI 会告诉�
 在电脑上打开 **WorkBuddy、豆包工作、Codex 或 Claude Code**，发送这段话。
 
 ```text
-请用 https://github.com/Norcy/CleanYourPhone 整理爸妈的安卓手机。
-在本机下载并打开项目（已有就直接用），按 PROMPT.md 检查环境，带我连接手机并完成 USB 调试授权。
-先做只读体检，给出推荐方案和影响。我确认后，能自动完成的都帮我做。
-保留照片、视频、聊天记录、下载和草稿。复查确认有改动后，套用四款海报模板让我选一张分享。
+请使用 https://github.com/Norcy/CleanYourPhone 帮我优化爸妈的安卓手机，自动下载项目并按根目录的 AGENTS.md 执行。
 ```
