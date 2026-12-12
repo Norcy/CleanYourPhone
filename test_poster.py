@@ -42,7 +42,7 @@ class FinishTest(unittest.TestCase):
         render.assert_called_once_with(
             [("中国移动", "关闭营销推广通知"), poster.CHANGES["taobao-shot"]],
             320,
-            "https://github.com/Norcy/cleanyourphone",
+            "https://github.com/Norcy/CleanYourPhone",
         )
         adb.assert_not_called()
 

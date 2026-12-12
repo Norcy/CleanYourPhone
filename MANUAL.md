@@ -2,7 +2,7 @@
 
 ## 先试试看
 
-[下载源码](https://github.com/Norcy/cleanyourphone/archive/refs/heads/main.zip)，解压后进入项目目录，用 Python 3.10 或更新版本运行。基础体检仅使用标准库。
+[下载源码](https://github.com/Norcy/CleanYourPhone/archive/refs/heads/main.zip)，解压后进入项目目录，用 Python 3.10 或更新版本运行。基础体检仅使用标准库。
 
 ```sh
 python3 cleanyourphone.py demo
@@ -71,7 +71,7 @@ python3 -m venv .venv
 
 `finish` 只排版你提供的已核实项目，不连接设备，也不自行证明改动。应用内代号见 [poster.py](poster.py)，系统通知代号见 scan。没回收空间就省略 `--saved-mib`，只有缓存变化就省略 `--verified`。图片保存在已被 Git 忽略的 `local/` 中。图片会列出涉及的应用名称，转发前请先核对。
 
-海报二维码默认指向 [CleanYourPhone 项目主页](https://github.com/Norcy/cleanyourphone)。维护分支项目时，可用 `--repo` 指定自己的公开 GitHub 仓库主页。二维码在本地生成，不添加设备信息、跟踪参数或短链接。
+海报二维码默认指向 [CleanYourPhone 项目主页](https://github.com/Norcy/CleanYourPhone)。维护分支项目时，可用 `--repo` 指定自己的公开 GitHub 仓库主页。二维码在本地生成，不添加设备信息、跟踪参数或短链接。
 
 ## 隐私与贡献
 

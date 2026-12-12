@@ -276,7 +276,7 @@ def main():
     )
     end.add_argument(
         "--repo",
-        default="https://github.com/Norcy/cleanyourphone",
+        default="https://github.com/Norcy/CleanYourPhone",
         help="二维码指向的公开 GitHub 仓库主页",
     )
     args = parser.parse_args()

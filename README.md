@@ -7,7 +7,7 @@
 用数据线把手机连到电脑，打开 Codex 或 Claude Code，复制下面这段话发给它。
 
 ```text
-请用 https://github.com/Norcy/cleanyourphone 帮我整理安卓手机。
+请用 https://github.com/Norcy/CleanYourPhone 帮我整理安卓手机。
 先按照 PROMPT.md 做体检，等我确认再调整。
 保留照片、视频、聊天记录、下载和草稿。
 ```
