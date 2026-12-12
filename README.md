@@ -57,6 +57,28 @@ python3 cleanyourphone.py -t 7 cache
 
 **回收无法撤销，影响范围由系统决定，可能涉及其他用户的缓存。** 部分内容可能要重新下载。重要内容若仅保存在缓存中、设备由多人共用或无法确认，跳过此步。工具不会清空应用数据，也不会遍历相册和聊天目录。
 
+## 完工海报
+
+跟随 [PROMPT.md](PROMPT.md) 完成优化后，助手会在复查后生成一张可转发的 PNG。单独体检不会出图。海报汇总实际成果，只列出确认改变的项目。相同代号只计一次。不会自动发送。
+
+首次生成前，在项目虚拟环境里安装绘图依赖。需要本机有简体中文字体，也可用环境变量 `CYP_FONT` 指定中文字体文件。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-poster.txt
+.venv/bin/python cleanyourphone.py finish -h
+```
+
+手动使用时，按本次实际成果填写。下面的命令仅适用于确认关闭了中国移动营销通知、首页弹窗和淘宝截图弹窗，且回收后可用空间实测增加 512 MiB 的情况。
+
+```sh
+.venv/bin/python cleanyourphone.py finish --verified mobile-ads mobile-popup taobao-shot --saved-mib 512
+```
+
+`finish` 只排版你提供的已核实项目，不连接设备，也不自行证明改动。应用内代号见 [poster.py](poster.py)，系统通知代号见 scan。没回收空间就省略 `--saved-mib`，只有缓存变化就省略 `--verified`。图片保存在已被 Git 忽略的 `local/` 中。图片会列出涉及的应用名称，转发前请先核对。
+
+海报二维码默认指向 [CleanYourPhone 项目主页](https://github.com/Norcy/cleanyourphone)。维护分支项目时，可用 `--repo` 指定自己的公开 GitHub 仓库主页。二维码在本地生成，不添加设备信息、跟踪参数或短链接。
+
 ## 隐私与贡献
 
 工具在手机上过滤通知，只取推送渠道标识及重要性。为识别支持的应用，会在电脑内存中读取主用户包名列表。默认不保存报告、不上传数据。使用在线助手时，其可见的终端输出可能发送给模型服务。对隐私敏感时可独立运行。

@@ -1,12 +1,17 @@
 """CleanYourPhone · Android 本地体检与减扰工具。"""
 
 import argparse
+import importlib.util
 import re
 import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
 from shlex import quote
+
+import poster
 
 # 推送服务可能把同一个包的营销、交易和私信放在不同渠道。只匹配已经核对过的完整 ID。
 CM = "com.greenpoint.android.mc10086.activity"
@@ -228,6 +233,29 @@ def report(model, info, storage, channels, installed):
             print("  " + guide)
 
 
+def finish(args, parser):
+    if not 0 <= args.saved_mib <= 99_999_999 or not (args.verified or args.saved_mib):
+        parser.error("请只填写复查确认的改动或实测增加的可用空间。")
+    if not all(importlib.util.find_spec(name) for name in ("PIL", "qrcode")):
+        parser.error(
+            "生成海报需要先运行 python3 -m pip install -r requirements-poster.txt"
+        )
+    items = []
+    for key in dict.fromkeys(args.verified):
+        if key in CHANNELS:
+            title, name = CHANNELS[key][1].split(" · ")
+            items.append((title, f"关闭{name}通知"))
+        else:
+            items.append(poster.CHANGES[key])
+    image = poster.render(items, args.saved_mib, args.repo)
+    folder = Path("local")
+    folder.mkdir(exist_ok=True)
+    path = folder / f"CleanYourPhone-{datetime.now():%Y%m%d-%H%M%S-%f}.png"
+    with path.open("xb") as file:
+        image.save(file, "PNG")
+    print(f"海报已生成，未发送：{path}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-t", metavar="ID", help="devices 列出的连接编号")
@@ -239,7 +267,22 @@ def main():
         "key", choices=CHANNELS
     )
     commands.add_parser("cache", help="预览回收目标，现场确认后执行")
+    end = commands.add_parser("finish", help="用复查确认的改动生成分享海报")
+    end.add_argument(
+        "--verified", nargs="+", choices=[*CHANNELS, *poster.CHANGES], default=[]
+    )
+    end.add_argument(
+        "--saved-mib", type=int, default=0, help="回收后实测增加的 MiB，取整数"
+    )
+    end.add_argument(
+        "--repo",
+        default="https://github.com/Norcy/cleanyourphone",
+        help="二维码指向的公开 GitHub 仓库主页",
+    )
     args = parser.parse_args()
+    if args.action == "finish":
+        finish(args, parser)
+        return
     if args.action == "demo":
         print("演示数据 · 未连接手机")
         report(
