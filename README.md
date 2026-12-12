@@ -59,7 +59,7 @@ AI 会检查小米推送中能识别的通知渠道，带你打开对应设置�
 整理完，给爸妈发张海报。哪里改了，一眼就能看明白。亲友也想试试，扫图里的二维码就能找到这里。
 
 <p align="center">
-  <a href="docs/poster-example.png"><img src="docs/poster-example.png" width="820" alt="成果海报示例，分两列展示手机系统和 5 个应用的 22 项调整，底部附项目二维码"></a>
+  <a href="docs/poster-example.png"><img src="docs/poster-example.png" width="820" alt="妈妈，手机优化好啦！成果海报示例，分两列展示手机系统和 5 个应用的 22 项调整，底部附项目二维码"></a>
   <br>
   <sub>示例数据 · 点击查看原图</sub>
 </p>

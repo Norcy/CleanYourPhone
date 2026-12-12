@@ -59,8 +59,8 @@ def render(items, saved_mib, repo, recipient=""):
     for title, line in items:
         groups.setdefault(title, []).append(line)
     count = sum(map(len, groups.values()))
-    blue, ink, yellow = "#2849CC", "#122452", "#FFE073"
-    page = Image.new("RGB", (1800, 1800), blue)
+    green, ink, mint = "#007763", "#103C39", "#B9EBD8"
+    page = Image.new("RGB", (1800, 1800), "#EDF4F0")
     draw = ImageDraw.Draw(page)
     font = font_path()
 
@@ -73,42 +73,16 @@ def render(items, saved_mib, repo, recipient=""):
             (x, y), value, font=face, fill=color, anchor=anchor, stroke_width=int(bold)
         )
 
-    text(83, 80, "CleanYourPhone   /   安卓手机整理报告", 43, "#DCE6FF", True)
+    draw.rectangle((0, 0, 1800, 398), fill=ink)
+    text(83, 77, "CleanYourPhone   /   安卓手机整理报告", 43, mint, True)
     heading = f"{recipient}，手机优化好啦！" if recipient else "手机优化好啦！"
-    text(73, 218, heading, 144, "white", True, 1180)
-    text(83, 355, f"这次完成 {count} 项调整", 65, yellow, True)
+    text(73, 204, heading, 143, "#FFFCF3", True, 1340)
+    summary = f"完成 {count} 项调整"
     if saved_mib:
-        text(715, 355, f"可用空间增加 {amount}", 51, "white", True, 625)
-
-    # 手机插画单独旋转，避免标题和二维码一起被重采样。
-    phone = Image.new("RGBA", (320, 390))
-    pen = ImageDraw.Draw(phone)
-    pen.rounded_rectangle((40, 20, 280, 370), 54, ink)
-    pen.rounded_rectangle((40, 10, 280, 352), 54, "white", ink, 9)
-    pen.rounded_rectangle((58, 29, 262, 333), 41, yellow)
-    pen.rounded_rectangle((124, 39, 196, 54), 8, ink)
-    for x in (119, 201):
-        pen.ellipse((x - 10, 137, x + 10, 177), ink)
-        pen.ellipse((x - 26, 188, x + 6, 205), "#FF9174")
-    pen.arc((127, 163, 193, 225), 8, 172, ink, 9)
-    pen.rounded_rectangle((114, 310, 206, 317), 4, ink)
-    phone = phone.rotate(-12, Image.Resampling.BICUBIC, expand=True)
-    page.paste(phone, (1320, -12), phone)
-    for x, y, r in [(1330, 125, 53), (1711, 315, 36), (1290, 215, 23)]:
-        d = r // 4
-        draw.polygon(
-            [
-                (x, y - r),
-                (x + d, y - d),
-                (x + r, y),
-                (x + d, y + d),
-                (x, y + r),
-                (x - d, y + d),
-                (x - r, y),
-                (x - d, y - d),
-            ],
-            yellow,
-        )
+        summary += f"    ·    可用空间增加 {amount}"
+    text(83, 329, summary, 56, "#FFE2A5", True)
+    draw.ellipse((1460, 76, 1708, 324), fill=mint)
+    draw.line([(1520, 200), (1565, 245), (1651, 157)], ink, 21, joint="curve")
 
     # 每组预留两行给标题和留白。长组先放进较短的一列，同一应用不拆开。
     columns = [[] for _ in range(1 if len(groups) < 3 else 2)]
@@ -123,21 +97,22 @@ def render(items, saved_mib, repo, recipient=""):
     for col, entries in enumerate(columns):
         x = 60 + 852 * col
         y = 430
-        for i, (title, lines) in enumerate(entries):
+        for title, lines in entries:
             height = (len(lines) + 2) * 1050 // weights[col] - 22
             draw.rounded_rectangle((x, y, x + width, y + height), 36, "#FFFFFF")
             if len(groups) == 1 and count <= 3:
-                draw.ellipse((784, 518, 1016, 750), "#93E7CB")
+                draw.ellipse((784, 518, 1016, 750), mint)
                 draw.line([(836, 632), (882, 678), (964, 590)], ink, 22, joint="curve")
-                text(900, 870, title, 85, blue, True, anchor="mm")
+                text(900, 870, title, 85, green, True, anchor="mm")
                 for row, line in enumerate(lines):
                     text(900, 1040 + row * 135, line, 97, width=1540, anchor="mm")
                 continue
             mid = y + (height - len(lines) * step) // 2
-            accent = ("#FFE073", "#93E7CB", "#FFBDAA")[(i + col) % 3]
-            draw.rounded_rectangle((x + 35, mid - 26, x + 49, mid + 26), 7, accent)
-            text(x + 70, mid, title, min(step + 5, 76), blue, True)
-            text(x + width - 120, mid, f"{len(lines)} 项", 37, blue)
+            text(x + 36, mid, title, min(step, 70), green, True)
+            draw.rounded_rectangle(
+                (x + width - 149, mid - 29, x + width - 32, mid + 29), 29, "#E5F5EE"
+            )
+            text(x + width - 90, mid, f"{len(lines)} 项", 34, green, anchor="mm")
             for line in lines:
                 mid += step
                 draw.line(
@@ -148,8 +123,10 @@ def render(items, saved_mib, repo, recipient=""):
                 text(x + 85, mid, line, min(int(step * 0.79), 70), width=width - 110)
             y += height + 22
 
-    text(78, 1560, "也帮爸妈整理一下手机吧", 75, "white", True)
-    text(82, 1690, "长按识别二维码，查看开源项目和用法", 51, yellow, True)
+    draw.rectangle((0, 1490, 1800, 1800), fill=ink)
+    text(78, 1585, "也想帮家人整理手机？", 75, "#FFFCF3", True)
+    text(82, 1708, "长按识别二维码，查看开源项目和用法", 50, mint)
+
     # 保留二维码四周的空白区，整倍数放大，避免聊天软件缩图后边缘模糊。
     qr = qrcode.QRCode(
         box_size=1, border=4, error_correction=qrcode.constants.ERROR_CORRECT_M
@@ -159,6 +136,6 @@ def render(items, saved_mib, repo, recipient=""):
     side = 284 // code.width * code.width
     page.paste(
         code.resize((side, side), Image.Resampling.NEAREST),
-        (1588 - side // 2, 1620 - side // 2),
+        (1588 - side // 2, 1645 - side // 2),
     )
     return page
